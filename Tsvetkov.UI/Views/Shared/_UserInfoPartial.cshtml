@@ -1,6 +1,11 @@
-﻿
-
-
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager< ApplicationUser> SignInManager
+@inject UserManager< ApplicationUser> UserManager
+@* разметка в зависимости от авторизации *@
+<ul class="navbar-nav ms-auto">
+   @*  если вошел *@
+@if (SignInManager.IsSignedIn(User))
+{
 @* Cart утащили в Default.cshtml *@ 
 @await Component.InvokeAsync("Cart")
  
@@ -10,16 +15,18 @@
                             type="button" id="dropdownMenuButton"
                             data-bs-toggle="dropdown"
                             aria-expanded="false">
-                        User@gmail.com
-                        <img src="images/default-profile-picture.png" width="30"
+                        @User.Identity.Name 
+                <img src="~/images/default-profile-picture.png" width="30"
                              alt="User" class="rounded nav-color" />
                     </button>
+
+
                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                         <li>
                             <span class="dropdown-item-text">
-                                <img src="images/default-profile-picture.png"
+                        <img src="~/images/default-profile-picture.png"
                                      width="50" alt="User" class="rounded" />
-                                user@gmail.com
+                        @User.Identity.Name
                             </span>
                         </li>
                         <li><hr class="dropdown-divider">
@@ -35,4 +42,33 @@
                             </form>
                         </li>
                     </ul>
+
+
                 </div>
+}
+
+@* если не вошел *@
+else
+{
+        <li class="nav-item dropdown ms-4 nav-color">
+            <button class="btn btn-secondary dropdown-toggle"
+                    type="button" id="dropdownMenuButton"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                @User.Identity?.Name
+                <img src="~/images/default-profile-picture.png"
+                     width="30" alt="User" class="rounded nav-color" />
+            </button>
+
+            @* Здесь оставь свой ul class="dropdown-menu" целиком *@
+        </li>
+}
+</ul>
+
+
+
+
+
+
+
+

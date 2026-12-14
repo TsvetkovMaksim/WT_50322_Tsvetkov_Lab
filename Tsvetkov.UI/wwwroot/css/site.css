@@ -3,14 +3,20 @@ footer {
     background-color: rgb(var(--bs-dark-rgb, 33, 37, 41));
 }
 
-    header .container,
-    /*footer .container*/ {
+    /*header .container*/
+    /*footer .container*/ /*{
         min-height: 80px;
         display: flex;
-        justify-content: center; /* По горизонтали */
-        align-items: center; /* По вертикали */
+        justify-content: center;*/ /* По горизонтали */
+        /*align-items: center;*/ /* По вертикали */
+    /*}*/
+    header .container {
+        min-height: 80px;
     }
 
+    header .navbar {
+        width: 100%;
+    }
 .nav-color {
     color: rgba(255, 255, 255, 0.5);
 }

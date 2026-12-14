@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Diagnostics;
@@ -27,7 +28,13 @@ namespace Tsvetkov.UI.Controllers
 
             return View(data);
         }
-        
+       //вход на страницу только после авторизации
+            //[Authorize]       
+            //public IActionResult ProtectedPage()
+            //{
+            // return ViewC);
+            //}
+
     }
 }
 
