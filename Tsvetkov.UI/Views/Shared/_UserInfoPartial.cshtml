@@ -16,7 +16,7 @@
                             data-bs-toggle="dropdown"
                             aria-expanded="false">
                         @User.Identity.Name 
-                <img src="~/images/default-profile-picture.png" width="30"
+                <img src="@Url.Action("GetAvatar", "Image")" width="50"
                              alt="User" class="rounded nav-color" />
                     </button>
 
@@ -24,7 +24,7 @@
                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                         <li>
                             <span class="dropdown-item-text">
-                        <img src="~/images/default-profile-picture.png"
+                        <img src="@Url.Action("GetAvatar", "Image")"
                                      width="50" alt="User" class="rounded" />
                         @User.Identity.Name
                             </span>
@@ -50,18 +50,16 @@
 @* если не вошел *@
 else
 {
-        <li class="nav-item dropdown ms-4 nav-color">
-            <button class="btn btn-secondary dropdown-toggle"
-                    type="button" id="dropdownMenuButton"
-                    data-bs-toggle="dropdown"
-                    aria-expanded="false">
-                @User.Identity?.Name
-                <img src="~/images/default-profile-picture.png"
-                     width="30" alt="User" class="rounded nav-color" />
-            </button>
-
-            @* Здесь оставь свой ul class="dropdown-menu" целиком *@
-        </li>
+    <li class="nav-item">
+        <a class="nav-link text-light"
+           asp-area="Identity"
+           asp-page="/Account/Register">Register</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-light"
+           asp-area="Identity"
+           asp-page="/Account/Login">Login</a>
+    </li>
 }
 </ul>
 

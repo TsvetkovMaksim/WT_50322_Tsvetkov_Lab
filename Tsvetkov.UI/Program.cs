@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Tsvetkov.UI.Data;
+using Tsvetkov.UI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,6 +39,8 @@ builder.Services.AddTransient<IEmailSender,NoOpEmailSender> (); //код пре�
 
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<ICategoryService, MemoryCategoryService>();
+builder.Services.AddScoped<IProductService, MemoryProductService>(); //зарегистрирует сервис танцоров
 
 var app = builder.Build();
 

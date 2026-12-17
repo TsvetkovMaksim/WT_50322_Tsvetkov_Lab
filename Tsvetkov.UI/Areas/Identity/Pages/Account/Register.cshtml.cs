@@ -52,6 +52,9 @@ public class RegisterModel : PageModel
     [BindProperty]
     public InputModel Input { get; set; } = default!;
 
+    [BindProperty]
+    public IFormFile? Avatar { get; set; }
+
     /// <summary>
     ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
     ///     directly from your code. This API may change or be removed in future releases.
@@ -116,7 +119,18 @@ public class RegisterModel : PageModel
 
             await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
             await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
-            var result = await _userManager.CreateAsync(user, Input.Password);
+
+            if (Avatar is not null)
+            {
+                var stream = new MemoryStream();
+                await Avatar.CopyToAsync(stream);
+
+                user.Avatar = stream.ToArray();
+            }         
+
+
+
+                var result = await _userManager.CreateAsync(user, Input.Password);
 
             if (result.Succeeded)
             {
