@@ -1,4 +1,5 @@
 ﻿using Tsvetkov.API.Data;
+using Tsvetkov.API.Services;
 using Tsvetkov.Domain.Entities;
 using Tsvetkov.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +9,7 @@ namespace Tsvetkov.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DancersController(AppDbContext context) : ControllerBase
+    public class DancersController(AppDbContext context, ImageStorage imageStorage) : ControllerBase
     {
         // GET: api/dancers?category=houses&pageNo=1&pageSize=3
         [HttpGet]
@@ -94,14 +95,40 @@ namespace Tsvetkov.API.Controllers
             return NoContent();
         }
 
+        // POST api/dancers/5 — multipart form-data с полем image.
+        [HttpPost("{id:int}")]
+        [RequestSizeLimit(6 * 1024 * 1024)]
+        public async Task<ActionResult<Dancer>> SaveImage(int id, IFormFile image)
+        {
+            var dancer = await context.Dancers.FindAsync(id);
+            if (dancer == null) return NotFound();
+            var name = await imageStorage.SaveAsync(image);
+            if (name == null) return BadRequest("Выберите PNG, JPEG, GIF или WebP размером до 5 МБ.");
+            var oldImage = dancer.Image;
+            var url = $"{Request.Scheme}://{Request.Host}{Request.PathBase}/Images/{name}";
+            dancer.Image = url;
+            try { await context.SaveChangesAsync(); }
+            catch
+            {
+                imageStorage.Delete(url, Request.Host);
+                throw;
+            }
+            if (oldImage != null && !await context.Dancers.AnyAsync(b => b.Image == oldImage))
+                imageStorage.Delete(oldImage, Request.Host);
+            return Ok(dancer);
+        }
+
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteDancer(int id)
         {
             var dancer = await context.Dancers.FindAsync(id);
             if (dancer == null)
                 return NotFound();
+            var oldImage = dancer.Image;
             context.Dancers.Remove(dancer);
             await context.SaveChangesAsync();
+            if (oldImage != null && !await context.Dancers.AnyAsync(b => b.Image == oldImage))
+                imageStorage.Delete(oldImage, Request.Host);
             return NoContent();
         }
     }

@@ -1,0 +1,19 @@
+@page
+@model Tsvetkov.UI.Areas.Admin.Pages.CreateModel
+@{ ViewData["Title"] = "Создание танцора"; }
+<h1>@ViewData["Title"]</h1>
+<div class="row"><div class="col-md-6">
+
+<form method="post" enctype="multipart/form-data">
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div class="mb-3"><label asp-for="Dancer.Name" class="form-label"></label><input asp-for="Dancer.Name" type="text" class="form-control" /><span asp-validation-for="Dancer.Name" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Dancer.Surname" class="form-label"></label><input asp-for="Dancer.Surname" type="text" class="form-control" /><span asp-validation-for="Dancer.Surname" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Dancer.Height" class="form-label"></label><input asp-for="Dancer.Height" type="number" min="1" max="300" class="form-control" /><span asp-validation-for="Dancer.Height" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Dancer.Age" class="form-label"></label><input asp-for="Dancer.Age" type="number" min="1" max="120" class="form-control" /><span asp-validation-for="Dancer.Age" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Dancer.Description" class="form-label"></label><textarea asp-for="Dancer.Description" class="form-control" rows="3"></textarea><span asp-validation-for="Dancer.Description" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Dancer.CategoryId" class="form-label"></label><select asp-for="Dancer.CategoryId" asp-items="Model.Categories" class="form-select"><option value="">Выберите группу</option></select><span asp-validation-for="Dancer.CategoryId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Image" class="form-label">Изображение</label><input asp-for="Image" type="file" accept="image/png,image/jpeg,image/gif,image/webp" class="form-control" /><span asp-validation-for="Image" class="text-danger"></span><div class="form-text">PNG, JPEG, GIF или WebP, до 5 МБ.</div></div>
+<button type="submit" class="btn btn-primary">Создать</button>
+<a asp-page="./Index" class="btn btn-outline-secondary">К списку</a>
+</form></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

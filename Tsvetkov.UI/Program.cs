@@ -39,6 +39,8 @@ builder.Services.AddTransient<IEmailSender,NoOpEmailSender> (); //код пре�
 
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddRazorPages(options =>
+    options.Conventions.AuthorizeAreaFolder("Admin", "/", "admin"));
 builder.Services.AddHttpContextAccessor();
 var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? "https://localhost:7002/";
 builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(options =>
@@ -63,6 +65,7 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

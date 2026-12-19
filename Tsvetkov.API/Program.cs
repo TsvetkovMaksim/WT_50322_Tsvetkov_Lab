@@ -7,6 +7,7 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddControllers();
+builder.Services.AddScoped<Tsvetkov.API.Services.ImageStorage>();
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
