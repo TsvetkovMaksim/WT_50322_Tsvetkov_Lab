@@ -1,0 +1,21 @@
+@if (Dancer is not null)
+{
+    <div class="card mt-4" style="width: 18rem;" id="dancer-details">
+        @if (!string.IsNullOrWhiteSpace(Dancer.Image))
+        {
+            <img src="@Dancer.Image" class="card-img-top" alt="@($"{Dancer.Name} {Dancer.Surname}")"
+                 style="height: 16rem; object-fit: contain;" />
+        }
+        <div class="card-body">
+            <h2 class="card-title h5">@Dancer.Name @Dancer.Surname</h2>
+            <p class="card-text">@Dancer.Description</p>
+            <p>Группа: @Dancer.Category?.Name</p>
+            <p><span class="badge bg-info text-dark">Рост: @Dancer.Height см</span></p>
+            <p class="mb-0">Возраст: @Dancer.Age</p>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public Dancer? Dancer { get; set; }
+}

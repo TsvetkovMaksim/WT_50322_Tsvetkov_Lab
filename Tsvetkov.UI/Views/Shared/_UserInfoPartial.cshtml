@@ -1,13 +1,14 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @inject SignInManager< ApplicationUser> SignInManager
 @inject UserManager< ApplicationUser> UserManager
 @* разметка в зависимости от авторизации *@
 <ul class="navbar-nav ms-auto">
+    @await Component.InvokeAsync("Cart")
    @*  если вошел *@
 @if (SignInManager.IsSignedIn(User))
 {
 @* Cart утащили в Default.cshtml *@ 
-@await Component.InvokeAsync("Cart")
+
  
 
                 <div class="dropdown ms-4 nav-color">

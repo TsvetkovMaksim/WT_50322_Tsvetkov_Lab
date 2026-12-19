@@ -1,12 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Tsvetkov.Domain.Models;
+using Tsvetkov.UI.Extensions;
+using Microsoft.AspNetCore.Mvc;
 
-namespace Tsvetkov.UI.ViewComponents
+namespace Tsvetkov.UI.ViewComponents;
+
+public class CartViewComponent : ViewComponent
 {
-    public class CartViewComponent : ViewComponent
-    {
-        public IViewComponentResult Invoke()
-        {
-            return View ();
-        }
-    }
+    public IViewComponentResult Invoke() => View(HttpContext.Session.Get<Cart>("cart"));
 }

@@ -1,0 +1,31 @@
+@implements IDisposable
+
+@if (ProductService.Products.Any())
+{
+    <table class="table table-striped">
+        <thead><tr><th>Имя и фамилия</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var dancer in ProductService.Products)
+            {
+                <tr @key="dancer.Id">
+                    <td>@dancer.Name @dancer.Surname</td>
+                    <td><button class="btn btn-outline-dark"
+                        @onclick="() => DancerSelected.InvokeAsync(dancer.Id)">Подробно</button></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (ProductService.ErrorMessage is null)
+{
+    <p>Танцоры не найдены.</p>
+}
+
+@code {
+    [CascadingParameter] public IProductService<Dancer> ProductService { get; set; } = default!;
+    [Parameter] public EventCallback<int> DancerSelected { get; set; }
+
+    protected override void OnInitialized() => ProductService.ListChanged += OnListChanged;
+    private void OnListChanged() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => ProductService.ListChanged -= OnListChanged;
+}

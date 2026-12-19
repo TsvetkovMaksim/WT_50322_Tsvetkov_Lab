@@ -366,3 +366,7 @@ FodyWeavers.xsd
 Tsvetkov.API/DancerDb.db
 Tsvetkov.API/DancerDb.db-wal
 Tsvetkov.API/DancerDb.db-shm
+
+# Локальные журналы и результаты тестирования.
+Tsvetkov.UI/logs/
+**/TestResults/

@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Tsvetkov.UI.Middleware;
+using Serilog;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
@@ -42,6 +44,21 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeAreaFolder("Admin", "/", "admin"));
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .WriteTo.File(builder.Configuration["FileLogging:Path"]
+        ?? Path.Combine(builder.Environment.ContentRootPath, "logs", "log.txt"),
+        rollingInterval: RollingInterval.Day)
+    .CreateLogger();
+builder.Services.AddSingleton<Serilog.ILogger>(Log.Logger);
 var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? "https://localhost:7002/";
 builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(options =>
     options.BaseAddress = new Uri(new Uri(apiBaseUrl), "api/categories/"));
@@ -49,6 +66,8 @@ builder.Services.AddHttpClient<IProductService, ApiProductService>(options =>
     options.BaseAddress = new Uri(new Uri(apiBaseUrl), "api/dancers/"));
 
 var app = builder.Build();
+app.Lifetime.ApplicationStopped.Register(Log.CloseAndFlush);
+app.UseFileLogger();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -64,6 +83,7 @@ else
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();

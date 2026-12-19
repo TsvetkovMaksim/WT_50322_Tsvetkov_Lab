@@ -11,5 +11,18 @@
         "Action": "Start"
       }
     ]
+  },
+  {
+    "Name": "Tsvetkov.Blazor + Tsvetkov.API",
+    "Projects": [
+      {
+        "Path": "Tsvetkov.API\\Tsvetkov.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Tsvetkov.Blazor\\Tsvetkov.Blazor.csproj",
+        "Action": "Start"
+      }
+    ]
   }
 ]

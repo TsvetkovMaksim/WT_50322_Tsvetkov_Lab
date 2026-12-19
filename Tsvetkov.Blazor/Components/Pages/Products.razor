@@ -1,0 +1,42 @@
+@page "/products"
+@rendermode InteractiveServer
+@implements IDisposable
+@inject IProductService<Dancer> ProductService
+
+<PageTitle>Танцоры</PageTitle>
+<h1>Танцоры</h1>
+
+@if (ProductService.ErrorMessage is { } message)
+{
+    <div class="alert alert-warning" role="alert">@message</div>
+    <button class="btn btn-outline-primary mb-3" @onclick="Reload">Повторить</button>
+}
+
+<CascadingValue Value="ProductService" IsFixed="true">
+    <DancersList DancerSelected="ShowDetails" />
+    <Pager />
+</CascadingValue>
+<DancerDetails Dancer="SelectedDancer" />
+
+@code {
+    private Dancer? SelectedDancer { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        ProductService.ListChanged += OnListChanged;
+        await ProductService.GetProducts();
+    }
+
+    private void ShowDetails(int id) =>
+        SelectedDancer = ProductService.Products.FirstOrDefault(d => d.Id == id);
+
+    private Task Reload() => ProductService.GetProducts();
+
+    private void OnListChanged()
+    {
+        SelectedDancer = null;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose() => ProductService.ListChanged -= OnListChanged;
+}
