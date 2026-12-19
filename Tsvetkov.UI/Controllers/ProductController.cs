@@ -7,7 +7,9 @@ namespace Tsvetkov.UI.Controllers
         ICategoryService categoryService,
         IProductService productService) : Controller
     {
-        public async Task<IActionResult> Index(string? category)
+        [Route("Catalog")]
+        [Route("Catalog/{category}")]
+        public async Task<IActionResult> Index(string? category, int pageNo = 1)
         {
             var categoriesResponse =
                 await categoryService.GetCategoryListAsync();
@@ -25,12 +27,12 @@ namespace Tsvetkov.UI.Controllers
             ViewData["currentCategory"] = currentCategory;
 
             var productResponse =
-                await productService.GetProductListAsync(category);
+               await productService.GetProductListAsync(category, pageNo);
 
             if (!productResponse.Success)
                 return NotFound(productResponse.ErrorMessage);
 
-            return View(productResponse.Data.Items);
+            return View(productResponse.Data);
         }
     }
 }

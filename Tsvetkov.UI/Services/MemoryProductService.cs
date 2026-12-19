@@ -1,5 +1,6 @@
 ﻿using Tsvetkov.Domain.Entities;
 using Tsvetkov.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Tsvetkov.UI.Services
 {
@@ -7,9 +8,14 @@ namespace Tsvetkov.UI.Services
     {
         List<Dancer> _dancers;
         List<Category> _categories;
+        IConfiguration _config;
 
-        public MemoryProductService(ICategoryService categoryService)
+        public MemoryProductService(
+     [FromServices] IConfiguration config,
+     ICategoryService categoryService)
         {
+            _config = config;
+
             _categories = categoryService.GetCategoryListAsync()
                 .Result
                 .Data;
@@ -109,7 +115,22 @@ Image = "/images/dancer4.png",
                     d.CategoryId.Equals(categoryId))
                 .ToList();
 
-            result.Data = new ListModel<Dancer>() { Items = data };
+            int itemsPerPage = _config.GetValue<int>("ItemsPerPage");
+
+            int totalPages = (int)Math.Ceiling(
+                (double)data.Count / itemsPerPage);
+
+            var items = data
+                .Skip((pageNo - 1) * itemsPerPage)
+                .Take(itemsPerPage)
+                .ToList();
+
+            result.Data = new ListModel<Dancer>()
+            {
+                Items = items,
+                CurrentPage = pageNo,
+                TotalPages = totalPages
+            };
 
             if (data.Count == 0)
             {

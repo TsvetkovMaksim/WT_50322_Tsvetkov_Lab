@@ -1,78 +1,55 @@
-@model IEnumerable<Tsvetkov.Domain.Entities.Dancer>
+﻿@model ListModel<Dancer>
 @{
     ViewData["Title"] = "Танцоры";
-
     var request = ViewContext.HttpContext.Request;
-    var returnUrl = request.Path + request.QueryString.ToUriComponent();
     var categories = ViewData["categories"] as IEnumerable<Category>;
+    string? category = request.RouteValues["category"]?.ToString();
 }
 
 <h2 class="m-3">Танцоры</h2>
-<ul class="nav">
-    <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle"
-           data-bs-toggle="dropdown"
-           href="#"
-           role="button"
-           aria-expanded="false">
-            @ViewData["currentCategory"]
-        </a>
-
-        <ul class="dropdown-menu">
-            <li>
-                <a class="dropdown-item"
-                   asp-controller="Product"
-                   asp-action="Index"
-                   asp-route-category="@null">Все</a>
+<div class="row">
+    <div class="col-2 border-2">
+        <ul class="nav">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle"
+                   data-bs-toggle="dropdown" href="#" role="button"
+                   aria-expanded="false">
+                    @ViewData["currentCategory"]
+                </a>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a class="dropdown-item"
+                           asp-controller="Product" asp-action="Index"
+                           asp-route-category="@null" asp-route-pageNo="@null">Все</a>
+                    </li>
+                    @foreach (var item in categories!)
+                    {
+                        <li>
+                            <a class="dropdown-item"
+                               asp-controller="Product" asp-action="Index"
+                               asp-route-category="@item.NormalizedName"
+                               asp-route-pageNo="@null">
+                                @item.Name
+                            </a>
+                        </li>
+                    }
+                </ul>
             </li>
-
-            @foreach (var item in categories)
-            {
-                <li>
-                    <a class="dropdown-item"
-                       asp-controller="Product"
-                       asp-action="Index"
-                       asp-route-category="@item.NormalizedName">
-                        @item.Name
-                    </a>
-                </li>
-            }
         </ul>
-    </li>
-</ul>
-<div class="card-group">
-    @foreach (var item in Model)
-    {
-        <div class="col-4 p-4">
-            <div class="card border-dark m-2">
-                <img class="card-img-top"
-                     src="@item.Image"
-                     alt="Нет изображения" />
-
-                <div class="card-body">
-                    <h5 class="card-title">@item.Name @item.Surname</h5>
-                    <p class="card-text">@item.Description</p>
-
-                    <h5>
-                        <span class="badge bg-secondary">
-                            Рост: @item.Height см
-                        </span>
-                    </h5>
-
-                    <p class="card-text">Возраст: @item.Age</p>
-                </div>
-
-                <div class="card-footer text-center">
-                    <a class="btn btn-outline-primary"
-                       asp-action="add"
-                       asp-controller="cart"
-                       asp-route-id="@item.Id"
-                       asp-route-returnurl="@returnUrl">
-                        Add to cart
-                        <i class="fa-solid fa-cart-shopping"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    }
+    </div>
 </div>
+@if (Model != null)
+{
+    <div class="card-group">
+        @foreach (var item in Model.Items)
+        {
+            <partial name="_ProductItemPartial" model="@item" />
+        }
+    </div>
+
+    <pager current-page="@Model.CurrentPage"
+           total-pages="@Model.TotalPages"
+           category="@category"></pager>
+}
+
+<h2 class="text-warning">@ViewData["Error"]</h2>
