@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# База каталога создаётся миграцией и DbInitializer при запуске API.
+Tsvetkov.API/DancerDb.db
+Tsvetkov.API/DancerDb.db-wal
+Tsvetkov.API/DancerDb.db-shm

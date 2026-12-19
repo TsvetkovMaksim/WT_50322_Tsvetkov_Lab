@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Tsvetkov.UI + Tsvetkov.API",
+    "Projects": [
+      {
+        "Path": "Tsvetkov.API\\Tsvetkov.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Tsvetkov.UI\\Tsvetkov.UI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

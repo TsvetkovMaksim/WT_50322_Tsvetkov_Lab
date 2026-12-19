@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Tsvetkov.API/Tsvetkov.API.csproj" />
   <Project Path="Tsvetkov.Domain/Tsvetkov.Domain.csproj" Id="80afcae8-87a0-47f4-a274-b6299310c45a" />
   <Project Path="Tsvetkov.UI/Tsvetkov.UI.csproj" />
 </Solution>

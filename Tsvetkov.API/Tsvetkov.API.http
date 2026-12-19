@@ -1,0 +1,19 @@
+@api = https://localhost:7002
+
+### Группы
+GET {{api}}/api/categories
+
+### Первая страница (3 танцора)
+GET {{api}}/api/dancers
+
+### Вторая страница
+GET {{api}}/api/dancers?pageNo=2
+
+### Фильтр по группе
+GET {{api}}/api/dancers?category=juniors
+
+### Размер страницы
+GET {{api}}/api/dancers?pageSize=2
+
+### Один танцор
+GET {{api}}/api/dancers/1

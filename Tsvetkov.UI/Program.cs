@@ -40,8 +40,11 @@ builder.Services.AddTransient<IEmailSender,NoOpEmailSender> (); //код пре�
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<ICategoryService, MemoryCategoryService>();
-builder.Services.AddScoped<IProductService, MemoryProductService>(); //зарегистрирует сервис танцоров
+var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? "https://localhost:7002/";
+builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(options =>
+    options.BaseAddress = new Uri(new Uri(apiBaseUrl), "api/categories/"));
+builder.Services.AddHttpClient<IProductService, ApiProductService>(options =>
+    options.BaseAddress = new Uri(new Uri(apiBaseUrl), "api/dancers/"));
 
 var app = builder.Build();
 

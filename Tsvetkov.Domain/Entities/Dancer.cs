@@ -1,15 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Text.Json.Serialization;
 
 namespace Tsvetkov.Domain.Entities
 {
     public class Dancer
     {
         public int Id { get; set; } // id танцорв 
-        public string Name { get; set; } // имя танцора
-        public string Surname { get; set; } // фамилия 
+        public string Name { get; set; } = string.Empty; // имя танцора
+        public string Surname { get; set; } = string.Empty; // фамилия
         public int Height { get; set; } // рост
         public int Age { get; set; } // возраст   
 
@@ -18,9 +17,8 @@ namespace Tsvetkov.Domain.Entities
         /// группа танцоры 
         /// </summary> 
         public int CategoryId { get; set; }
-        [JsonIgnore]
         public Category? Category { get; set; }
-        public string Description { get; set; }
+        public string Description { get; set; } = string.Empty;
         public string? Image { get; set; }
     }
 }
